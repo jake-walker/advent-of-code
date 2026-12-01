@@ -1,0 +1,22 @@
+2026/.gitignore
+  h_2463f6ed1216b2 1-11
+2026/src/main.zig
+  h_2463f6ed1216b2 1-71
+2026/build.zig
+  h_2463f6ed1216b2 1-154
+2026/src/root.zig
+  h_2463f6ed1216b2 1-9,12-13,16-17
+2026/build.zig.zon
+  h_2463f6ed1216b2 1-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0c17e8780a138e35ba9e0c6e216cc6f57f1e0ce4",
+  "prompts": {},
+  "humans": {
+    "h_2463f6ed1216b2": {
+      "author": "Jake Walker <hi@jakew.me>"
+    }
+  }
+}
