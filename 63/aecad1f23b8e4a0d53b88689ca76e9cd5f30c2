@@ -1,0 +1,22 @@
+2026/.gitignore
+  h_2463f6ed1216b2 12-14
+2026/build.zig
+  h_2463f6ed1216b2 7-8,10-16,18,20,26-28,30-31,33-38,40,42-43
+2026/src/data/day01-example.txt
+  h_2463f6ed1216b2 1-21
+2026/.editorconfig
+  h_2463f6ed1216b2 1-7
+2026/src/day01.zig
+  h_2463f6ed1216b2 3,5-16,18-20,22-24,27-28,30-32,34-38,40,43-57,60-74,77-103,105-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63aecad1f23b8e4a0d53b88689ca76e9cd5f30c2",
+  "prompts": {},
+  "humans": {
+    "h_2463f6ed1216b2": {
+      "author": "Jake Walker <hi@jakew.me>"
+    }
+  }
+}
