@@ -1,0 +1,24 @@
+2026/Tests/Day01Tests/Day01Tests.swift
+  h_2463f6ed1216b2 1-64
+2026/Tests/Day01Tests/example.txt
+  h_2463f6ed1216b2 1-21
+2026/.gitignore
+  h_2463f6ed1216b2 1-9
+2026/Package.swift
+  h_2463f6ed1216b2 1-33
+README.md
+  h_2463f6ed1216b2 14
+2026/Sources/Day01/main.swift
+  h_2463f6ed1216b2 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "45667186da4aa84063d9ad41dcb275e64a813e6f",
+  "prompts": {},
+  "humans": {
+    "h_2463f6ed1216b2": {
+      "author": "Jake Walker <hi@jakew.me>"
+    }
+  }
+}
