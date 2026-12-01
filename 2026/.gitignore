@@ -9,3 +9,6 @@ build-*/
 docgen_tmp/
 
 .zig-cache/
+
+src/data/*.txt
+!src/data/*-example.txt
