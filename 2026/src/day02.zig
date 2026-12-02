@@ -1,5 +1,7 @@
 const std = @import("std");
 
+const waypoints = [_]u8{ 'r', 'o', 'y', 'g', 'b', 'v' };
+
 const Robot = struct {
     pos: usize,
 
@@ -8,19 +10,12 @@ const Robot = struct {
     }
 
     fn current(self: *const Robot) u8 {
-        const seq = self.pos % 6;
-        return switch (seq) {
-            0 => 'r',
-            1 => 'o',
-            2 => 'y',
-            3 => 'g',
-            4 => 'b',
-            else => 'v',
-        };
+        const seq = self.pos % waypoints.len;
+        return waypoints[seq];
     }
 
     fn travelTo(self: *Robot, target: u8) void {
-        if (target != 'r' and target != 'o' and target != 'y' and target != 'g' and target != 'b' and target != 'v') {
+        if (std.mem.indexOf(u8, &waypoints, &.{target}) == null) {
             return;
         }
 
@@ -37,16 +32,79 @@ const Robot = struct {
     }
 };
 
+fn instructionScored(from: u8) @TypeOf(waypoints) {
+    const fromIndex = std.mem.indexOf(u8, &waypoints, &.{from});
+
+    if (fromIndex == null) {
+        return waypoints;
+    }
+
+    const rotateBy = fromIndex.? + 1;
+
+    var result = waypoints;
+    std.mem.reverse(u8, &result);
+    std.mem.rotate(u8, &result, result.len - rotateBy);
+    return result;
+}
+
 pub fn part1(program: []const u8) usize {
     var r = Robot.init();
     r.follow(program);
     return r.pos;
 }
 
+pub fn part2(allocator: std.mem.Allocator, program: []const u8) !usize {
+    // create hashmap of instruction counts
+    var counts: std.AutoHashMap(u8, usize) = .init(allocator);
+    defer counts.deinit();
+
+    for (program) |instruction| {
+        if (std.mem.indexOf(u8, &waypoints, &.{instruction}) == null) {
+            continue;
+        }
+
+        try counts.put(instruction, (counts.get(instruction) orelse 0) + 1);
+    }
+
+    // create new robot for tracking position
+    var r = Robot.init();
+
+    // choose the next best instruction
+    outer: while (true) {
+        const best = instructionScored(r.current());
+
+        for (best) |instruction| {
+            const count = counts.get(instruction) orelse 0;
+
+            // do we have any of this instruction left?
+            if (count == 0) {
+                continue;
+            }
+
+            // update instruction count & robot
+            try counts.put(instruction, count - 1);
+            r.travelTo(instruction);
+
+            continue :outer;
+        }
+
+        // breaking through the loop above means there are no instructions left
+        break;
+    }
+
+    return r.pos;
+}
+
 pub fn main() !void {
+    var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
+    defer arena.deinit();
+
+    const allocator = arena.allocator();
+
     const program = @embedFile("data/day02.txt");
 
     std.debug.print("Part 1: {d}\n", .{part1(program)});
+    std.debug.print("Part 2: {d}\n", .{try part2(allocator, program)});
 }
 
 test "example" {
@@ -70,5 +128,32 @@ test "example" {
         r.follow(case.program);
 
         try std.testing.expectEqual(case.expectedPos, r.pos);
+    }
+}
+
+test "instruction score" {
+    // from a red space, r is the best, then v, b, ...
+    try std.testing.expectEqualSlices(u8, &[_]u8{ 'r', 'v', 'b', 'g', 'y', 'o' }, &instructionScored('r'));
+
+    // from b space, b is the best, then g, y, ...
+    try std.testing.expectEqualSlices(u8, &[_]u8{ 'b', 'g', 'y', 'o', 'r', 'v' }, &instructionScored('b'));
+}
+
+test "example part 2" {
+    const Case = struct {
+        program: []const u8,
+        expectedPos: usize,
+    };
+
+    const cases = [_]Case{
+        .{ .program = "rybryb", .expectedPos = 32 },
+        .{ .program = "vrvbvg", .expectedPos = 33 },
+        .{ .program = "groovyyoyo", .expectedPos = 55 },
+        .{ .program = "roygbvroygbvroygbv", .expectedPos = 103 },
+    };
+
+    for (cases) |case| {
+        const actualPos = try part2(std.testing.allocator, case.program);
+        try std.testing.expectEqual(case.expectedPos, actualPos);
     }
 }
