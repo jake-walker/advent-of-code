@@ -5,6 +5,7 @@ pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{});
 
     addDay(b, "day01", "src/day01.zig", target, optimize);
+    addDay(b, "day02", "src/day02.zig", target, optimize);
 }
 
 fn addDay(
