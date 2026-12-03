@@ -11,4 +11,4 @@ The Advent of Code is a yearly advent calendar of small programming puzzles whic
 - [**2023**](./2023) _(Rust)_
 - [**2024**](./2024) _(Rust)_
 - [**2025**](./2025) _(Swift)_
-- [**2026**](./2026) _(Swift)_
+- [**2026**](./2026) _(Zig)_
