@@ -72,6 +72,37 @@ pub fn part1(map: Map) usize {
     return count;
 }
 
+pub fn part2(map: Map) usize {
+    var count: usize = 0;
+
+    for (0..map.size) |y| {
+        for (0..map.size) |x| {
+            if (!map.valueOf(.{ .x = x, .y = y })) {
+                continue;
+            }
+
+            const limit = @min(map.size - y, map.size - x);
+
+            for (0..(x + 1)) |dy| {
+                for (1..limit) |dx| {
+                    if (dy > x) {
+                        continue;
+                    }
+
+                    if (map.valueOf(.{ .x = x + dx, .y = y + dy }) and
+                        map.valueOf(.{ .x = x - dy, .y = y + dx }) and
+                        map.valueOf(.{ .x = x + dx - dy, .y = y + dx + dy }))
+                    {
+                        count += 1;
+                    }
+                }
+            }
+        }
+    }
+
+    return count;
+}
+
 pub fn main() !void {
     var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer arena.deinit();
@@ -83,6 +114,7 @@ pub fn main() !void {
     defer allocator.free(map.values);
 
     std.debug.print("Part 1: {d}\n", .{part1(map)});
+    std.debug.print("Part 2: {d}\n", .{part2(map)});
 }
 
 test "parse example" {
@@ -125,6 +157,33 @@ test "part 1 examples" {
         defer std.testing.allocator.free(map.values);
 
         const actual = part1(map);
+
+        try std.testing.expectEqual(case.expected, actual);
+    }
+}
+
+test "part 2 examples" {
+    const Case = struct { map: []const u8, expected: usize };
+
+    const cases = [_]Case{
+        .{ .map = "#...#\n.....\n.....\n.....\n#...#", .expected = 1 },
+        .{ .map = ".#...\n....#\n.....\n#....\n...#.", .expected = 1 },
+        .{ .map = "..#..\n.....\n#...#\n.....\n..#..", .expected = 1 },
+        .{ .map = "....#..\n.......\n#......\n.......\n......#\n.......\n..#....", .expected = 1 },
+
+        .{ .map = "#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", .expected = 6 },
+        .{ .map = "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", .expected = 6 },
+
+        .{ .map = "#.###\n.##.#\n##.##\n.#.#.\n.##.#", .expected = 5 },
+
+        .{ .map = "#######\n#######\n#######\n#######\n#######\n#######\n#######", .expected = 196 },
+    };
+
+    for (cases) |case| {
+        const map = try parse(std.testing.allocator, case.map);
+        defer std.testing.allocator.free(map.values);
+
+        const actual = part2(map);
 
         try std.testing.expectEqual(case.expected, actual);
     }
