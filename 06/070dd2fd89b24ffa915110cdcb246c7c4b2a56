@@ -1,0 +1,16 @@
+2026/src/day04.zig
+  h_2463f6ed1216b2 1-147
+2026/build.zig
+  h_2463f6ed1216b2 10,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "06070dd2fd89b24ffa915110cdcb246c7c4b2a56",
+  "prompts": {},
+  "humans": {
+    "h_2463f6ed1216b2": {
+      "author": "Jake Walker <hi@jakew.me>"
+    }
+  }
+}
