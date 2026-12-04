@@ -81,6 +81,30 @@ pub fn part1(allocator: std.mem.Allocator, input: []const u8) !usize {
     return output;
 }
 
+fn removeNewlines(allocator: std.mem.Allocator, input: []const u8) ![]u8 {
+    const output = try allocator.alloc(u8, input.len);
+    errdefer allocator.free(output);
+
+    var len: usize = 0;
+    for (input) |byte| {
+        if (byte != '\n' and byte != '\r') {
+            output[len] = byte;
+            len += 1;
+        }
+    }
+
+    return try allocator.realloc(output, len);
+}
+
+pub fn part2(allocator: std.mem.Allocator, input: []const u8) !usize {
+    const barcode = try removeNewlines(allocator, input);
+    defer allocator.free(barcode);
+
+    const result = try searchRepeating(allocator, barcode);
+
+    return result.?;
+}
+
 pub fn main() !void {
     var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer arena.deinit();
@@ -90,6 +114,7 @@ pub fn main() !void {
     const input = @embedFile("data/day04.txt");
 
     std.debug.print("Part 1: {d}\n", .{try part1(allocator, input)});
+    // std.debug.print("Part 2: {d}\n", .{try part2(allocator, input)});
 }
 
 test "expand pattern multiple wildcards" {
