@@ -7,6 +7,7 @@ pub fn build(b: *std.Build) void {
     addDay(b, "day01", "src/day01.zig", target, optimize);
     addDay(b, "day02", "src/day02.zig", target, optimize);
     addDay(b, "day03", "src/day03.zig", target, optimize);
+    addDay(b, "day04", "src/day04.zig", target, optimize);
 }
 
 fn addDay(
@@ -40,6 +41,7 @@ fn addDay(
         }),
     });
     const run_tests = b.addRunArtifact(tests);
+    run_tests.stdio = .inherit;
 
     const test_step = b.step("test-" ++ name, "Build and run tests for " ++ name);
     test_step.dependOn(&run_tests.step);
